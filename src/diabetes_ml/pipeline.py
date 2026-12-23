@@ -4,9 +4,7 @@ import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.impute import SimpleImputer
-from sklearn.metrics import (mean_absolute_error, mean_squared_error, r2_score,
-                             accuracy_score, precision_score, recall_score,
-                             f1_score, roc_auc_score, confusion_matrix)
+from sklearn.metrics import confusion_matrix
 from sklearn.model_selection import train_test_split, cross_validate
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
