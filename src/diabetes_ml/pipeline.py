@@ -12,7 +12,8 @@ from catboost import CatBoostClassifier
 
 from .config import (DATA_PATH, OUTPUT_DIR, RANDOM_STATE, TEST_SIZE,
                      NUMERIC_FEATURES, CATEGORICAL_FEATURES)
-from .data import load_dataset, clean_dataset, split_features_target\nfrom .evaluation import regression_metrics, classification_metrics
+from .data import load_dataset, clean_dataset, split_features_target
+from .evaluation import regression_metrics, classification_metrics
 
 
 def build_preprocessor():
