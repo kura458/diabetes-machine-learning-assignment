@@ -1,5 +1,6 @@
 import unittest
 import pandas as pd
+
 from src.diabetes_ml.data import clean_dataset, split_features_target
 from src.diabetes_ml.pipeline import build_preprocessor
 from src.diabetes_ml.evaluation import regression_metrics, classification_metrics
@@ -23,6 +24,16 @@ class DataPreparationTests(unittest.TestCase):
         self.assertEqual(len(cleaned), 2)
         self.assertFalse({"id", "bp.2s", "bp.2d"}.intersection(cleaned.columns))
 
+    def test_cleaning_does_not_mutate_original_dataframe(self):
+        original = self.raw.copy(deep=True)
+        clean_dataset(self.raw)
+        pd.testing.assert_frame_equal(self.raw, original)
+
+    def test_cleaning_rejects_missing_required_columns(self):
+        incomplete = self.raw.drop(columns=["glyhb"])
+        with self.assertRaises(ValueError):
+            clean_dataset(incomplete)
+
     def test_classification_target_uses_assignment_threshold_and_no_leakage(self):
         cleaned = clean_dataset(self.raw)
         X, y_reg, y_cls = split_features_target(cleaned)
@@ -30,8 +41,23 @@ class DataPreparationTests(unittest.TestCase):
         self.assertEqual(y_cls.tolist(), [0, 1])
         self.assertEqual(y_reg.tolist(), [5.0, 8.0])
 
+    def test_threshold_boundary_is_strictly_greater_than_seven(self):
+        boundary_data = self.raw.iloc[:2].copy()
+        boundary_data["glyhb"] = [7.0, 7.01]
+        cleaned = clean_dataset(boundary_data)
+        _, _, y_cls = split_features_target(cleaned)
+        self.assertEqual(y_cls.tolist(), [0, 1])
+
     def test_preprocessor_is_constructed(self):
         self.assertIsNotNone(build_preprocessor())
+
+    def test_preprocessor_handles_unseen_categories(self):
+        cleaned = clean_dataset(self.raw)
+        X, _, _ = split_features_target(cleaned)
+        preprocessor = build_preprocessor()
+        preprocessor.fit(X.iloc[[0]])
+        transformed = preprocessor.transform(X.iloc[[1]])
+        self.assertEqual(transformed.shape[0], 1)
 
     def test_regression_metrics(self):
         scores = regression_metrics([1, 2, 3], [1, 2, 4])
