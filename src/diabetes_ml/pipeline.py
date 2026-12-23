@@ -47,12 +47,13 @@ def run_pipeline(data_path=DATA_PATH, output_dir=OUTPUT_DIR):
     clf = Pipeline([("preprocess", build_preprocessor()),
                     ("model", CatBoostClassifier(verbose=False,
                                                   random_seed=RANDOM_STATE,
-                                                  allow_writing_files=False))])
+                                                  allow_writing_files=False, iterations=300, depth=6,
+                                                  learning_rate=0.05, thread_count=2))])
     # Cross-validation uses training data only; preprocessing is fitted per fold.
     reg_cv = cross_validate(reg, X_train, yr_train, cv=5,
                             scoring={"MAE": "neg_mean_absolute_error",
                                      "RMSE": "neg_root_mean_squared_error",
-                                     "R2": "r2"}, n_jobs=-1)
+                                     "R2": "r2"}, n_jobs=1)
     cls_cv = cross_validate(clf, Xc_train, yc_train, cv=5,
                             scoring={"Accuracy": "accuracy", "Precision": "precision",
                                      "Recall": "recall", "F1": "f1", "ROC_AUC": "roc_auc"},
