@@ -156,3 +156,25 @@ Debre Berhan University
 HBiostat. Diabetes dataset.
 
 https://hbiostat.org/data/repo/diabetes.csv
+
+
+## Reproducible modular workflow
+
+The original assignment script and results are preserved. A reusable modular implementation is also available under `src/diabetes_ml/`:
+
+- `config.py`: project paths, features, split settings, and assignment threshold.
+- `data.py`: dataset loading, cleaning, and leakage-safe feature/target separation.
+- `pipeline.py`: preprocessing pipelines, selected model training, evaluation, and artifact export.
+- `tests/test_core.py`: unit tests for cleaning, classification target creation, and preprocessor construction.
+
+Install dependencies and run from the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m src.diabetes_ml.pipeline
+```
+
+The modular runner writes trained models to `artifacts/models/`, evaluation CSV files to `artifacts/results/`, and run metadata to `artifacts/run_metadata.json`. These are generated locally and should only be committed if your course submission requires model binaries.
+
+See [the final technical report](reports/final_report.md) for methodology, previously recorded assignment results, limitations, and future work.
