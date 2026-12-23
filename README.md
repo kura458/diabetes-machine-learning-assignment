@@ -114,7 +114,7 @@ Cross-validation is performed on the training split within the modular workflow.
 
 The held-out test metrics and cross-validation averages measure different evaluation procedures; they should not be compared as if they were the same split.
 
-A machine-readable comparison of the previously recorded original and modular held-out results is available in [`reports/model_comparison.csv`](reports/model_comparison.csv). The workflows are kept separate because they are distinct experiment runs.
+A machine-readable comparison of the previously recorded original and modular held-out results is available in [`reports/model_comparison.csv`](reports/model_comparison.csv). The expanded long-format evaluation table, including modular five-fold CV means and standard deviations, is in [`reports/evaluation_summary.csv`](reports/evaluation_summary.csv). The workflows are kept separate because they are distinct experiment runs.
 
 ## Feature Importance
 
@@ -132,6 +132,7 @@ Diabetes_Assignment/
 |-- DATA_Exploration.py
 |-- DATA_Eploration.py (supplementary assignment file)
 |-- Practiceone.ipynb
+|-- notebooks/ (three focused phase notebooks)
 |-- practiceone.py
 |-- Q1_Regression_Feature_Importance.png
 |-- Q2_CatBoost_Confusion_Matrix.png
@@ -141,7 +142,9 @@ Diabetes_Assignment/
 |-- figures/
 |-- reports/
 |   |-- final_report.md
-|   `-- model_comparison.csv
+|   |-- model_comparison.csv
+|   |-- evaluation_summary.csv
+|   `-- generate_visualizations.py
 |-- src/diabetes_ml/
 |   |-- config.py
 |   |-- data.py
@@ -160,7 +163,7 @@ Diabetes_Assignment/
 
 The supplementary notebook and scripts are retained as assignment materials; the maintained modular implementation is under `src/diabetes_ml/`.
 
-Generated serialized model files are saved under `artifacts/models/` locally and are ignored by Git. Recreate them by running the modular workflow; they are not required to run the tests.
+Generated serialized model files are saved under `artifacts/models/` locally and are ignored by Git. Recreate them by running the modular workflow; they are not required to run the tests. The GitHub Actions workflow also trains the models, generates four evaluation/feature-importance plots, and publishes models, CSV results, metadata, and plots as a downloadable workflow artifact named `diabetes-ml-models-and-results` (30-day retention).
 
 ## Installation
 
@@ -185,7 +188,7 @@ python -m unittest discover -s tests -v
 python -m src.diabetes_ml.pipeline
 ```
 
-The modular runner writes model metrics, five-fold cross-validation summaries, confusion matrix, feature-importance CSV files, serialized models, and run metadata under `artifacts/`. GitHub Actions runs the unit tests on pushes and pull requests.
+The modular runner writes model metrics, five-fold cross-validation summaries, confusion matrix, feature-importance CSV files, serialized models, and run metadata under `artifacts/`. Run `python reports/generate_visualizations.py` after training to generate CV and feature-importance plots under `figures/generated/`. GitHub Actions runs the unit tests, trains the models, generates plots, and uploads the outputs as a downloadable artifact.
 
 ## Limitations
 
