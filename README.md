@@ -114,6 +114,8 @@ Cross-validation is performed on the training split within the modular workflow.
 
 The held-out test metrics and cross-validation averages measure different evaluation procedures; they should not be compared as if they were the same split.
 
+A machine-readable comparison of the previously recorded original and modular held-out results is available in [`reports/model_comparison.csv`](reports/model_comparison.csv). The workflows are kept separate because they are distinct experiment runs.
+
 ## Feature Importance
 
 Feature-importance outputs are generated for both modular models. The original experiment identified `stab.glu` as an influential predictor. Feature importance is model-dependent predictive information; it does not establish causation.
@@ -128,9 +130,18 @@ The original assignment includes five-fold cross-validation and RandomizedSearch
 Diabetes_Assignment/
 |-- .github/workflows/python-tests.yml
 |-- DATA_Exploration.py
+|-- DATA_Eploration.py (supplementary assignment file)
+|-- Practiceone.ipynb
+|-- practiceone.py
+|-- Q1_Regression_Feature_Importance.png
+|-- Q2_CatBoost_Confusion_Matrix.png
+|-- Q2_Classification_Feature_Importance.png
+|-- Q3_Confusion_Matrix.png
 |-- diabetes.csv
 |-- figures/
-|-- reports/final_report.md
+|-- reports/
+|   |-- final_report.md
+|   `-- model_comparison.csv
 |-- src/diabetes_ml/
 |   |-- config.py
 |   |-- data.py
@@ -147,7 +158,9 @@ Diabetes_Assignment/
 `-- .gitignore
 ```
 
-Generated serialized model files are saved under `artifacts/models/` locally and are ignored by Git.
+The supplementary notebook and scripts are retained as assignment materials; the maintained modular implementation is under `src/diabetes_ml/`.
+
+Generated serialized model files are saved under `artifacts/models/` locally and are ignored by Git. Recreate them by running the modular workflow; they are not required to run the tests.
 
 ## Installation
 
@@ -172,7 +185,7 @@ python -m unittest discover -s tests -v
 python -m src.diabetes_ml.pipeline
 ```
 
-The modular runner writes model metrics, five-fold cross-validation summaries, confusion matrix, feature-importance CSV files, and run metadata under `artifacts/`. GitHub Actions runs the unit tests on pushes and pull requests.
+The modular runner writes model metrics, five-fold cross-validation summaries, confusion matrix, feature-importance CSV files, serialized models, and run metadata under `artifacts/`. GitHub Actions runs the unit tests on pushes and pull requests.
 
 ## Limitations
 
