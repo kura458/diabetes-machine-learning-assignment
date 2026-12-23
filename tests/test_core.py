@@ -59,6 +59,16 @@ class DataPreparationTests(unittest.TestCase):
         transformed = preprocessor.transform(X.iloc[[1]])
         self.assertEqual(transformed.shape[0], 1)
 
+    def test_preprocessor_imputes_missing_numeric_and_categorical_values(self):
+        cleaned = clean_dataset(self.raw)
+        X, _, _ = split_features_target(cleaned)
+        X.loc[X.index[0], "age"] = float("nan")
+        X.loc[X.index[1], "gender"] = None
+        preprocessor = build_preprocessor()
+        transformed = preprocessor.fit_transform(X)
+        self.assertEqual(transformed.shape[0], 2)
+        self.assertEqual(transformed.shape[1] > 0, True)
+
     def test_regression_metrics(self):
         scores = regression_metrics([1, 2, 3], [1, 2, 4])
         self.assertAlmostEqual(scores["MAE"], 1 / 3)
@@ -69,6 +79,13 @@ class DataPreparationTests(unittest.TestCase):
                                         [0.1, 0.9, 0.4, 0.2])
         self.assertEqual(scores["Accuracy"], 0.75)
         self.assertAlmostEqual(scores["F1"], 2 / 3)
+
+    def test_classification_metrics_handle_no_positive_predictions(self):
+        scores = classification_metrics([0, 1, 1, 0], [0, 0, 0, 0],
+                                        [0.1, 0.4, 0.3, 0.2])
+        self.assertEqual(scores["Precision"], 0.0)
+        self.assertEqual(scores["Recall"], 0.0)
+        self.assertEqual(scores["F1"], 0.0)
 
 
 if __name__ == "__main__":
