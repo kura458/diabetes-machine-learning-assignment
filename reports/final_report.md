@@ -28,7 +28,7 @@ Stabilized glucose (`stab.glu`) was the strongest reported predictor in both tas
 - External validation is required before any real-world clinical use.
 
 ## 8. Reproducibility and generated artifacts
-Run `python -m src.diabetes_ml.pipeline` to train the modular Random Forest regression and CatBoost classification pipelines. The runner writes serialized models to `artifacts/models/`, metric and confusion-matrix CSV files to `artifacts/results/`, and run metadata to `artifacts/run_metadata.json`. Run tests with `python -m unittest discover -s tests -v`.
+Run `python -m src.diabetes_ml.pipeline` to train the modular Random Forest regression and CatBoost classification pipelines. The runner writes serialized models to `artifacts/models/`, held-out metrics, five-fold training-only cross-validation summaries, confusion matrix, and regression/classification feature-importance CSV files to `artifacts/results/`, and run metadata to `artifacts/run_metadata.json`. Unit tests cover cleaning, target leakage prevention, preprocessing construction, and evaluation metrics; GitHub Actions runs them automatically. Run tests with `python -m unittest discover -s tests -v`.
 
 ## 9. Future work
 Consider repeated/nested cross-validation, threshold analysis, calibration, SHAP or partial-dependence analysis, and validation on an independent dataset.
