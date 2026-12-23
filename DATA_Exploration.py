@@ -8,6 +8,7 @@ import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from urllib.request import urlretrieve
+from IPython.display import display
 
 url = "https://hbiostat.org/data/repo/diabetes.csv"
 file_path = "diabetes.csv"
@@ -1705,47 +1706,6 @@ print("\nFINAL ORIGINAL VS TUNED MODEL COMPARISON")
 display(final_comparison.round(4))
 
 
-# In[23]:
-
-
-import matplotlib.pyplot as plt
-
-# Get the top 10 regression features
-top_regression = regression_importance.head(10).sort_values(
-    by="Importance",
-    ascending=True
-)
-
-# Create graph
-plt.figure(figsize=(10, 6))
-
-plt.barh(
-    top_regression["Feature"],
-    top_regression["Importance"]
-)
-
-plt.title(
-    "Top 10 Feature Importance - GlyHb Regression",
-    fontsize=14,
-    fontweight="bold"
-)
-
-plt.xlabel("Permutation Importance (Decrease in RMSE)")
-plt.ylabel("Features")
-
-plt.grid(axis="x", linestyle="--", alpha=0.4)
-plt.tight_layout()
-
-# Save graph
-plt.savefig(
-    "Q1_Regression_Feature_Importance.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.show()
-
-
 # In[24]:
 
 
@@ -1897,171 +1857,6 @@ plt.show()
 print("Graph saved successfully!")
 
 
-# In[27]:
-
-
-import matplotlib.pyplot as plt
-import seaborn as sns
-from sklearn.metrics import confusion_matrix
-
-# Select the best classification model
-best_model_name = max(classification_results, key=lambda x: classification_results[x]["Accuracy"])
-
-best_model = classification_models[best_model_name]
-
-# Predict test data
-y_pred = best_model.predict(X_test)
-
-# Generate confusion matrix
-cm = confusion_matrix(y_test, y_pred)
-
-# Plot confusion matrix
-plt.figure(figsize=(7, 5))
-sns.heatmap(
-    cm,
-    annot=True,
-    fmt="d",
-    cmap="Blues",
-    xticklabels=["No Diabetes", "Diabetes"],
-    yticklabels=["No Diabetes", "Diabetes"]
-)
-
-plt.xlabel("Predicted Label")
-plt.ylabel("Actual Label")
-plt.title(f"Confusion Matrix - {best_model_name}")
-plt.tight_layout()
-
-plt.savefig(
-    "Q3_Confusion_Matrix.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.show()
-
-print("Best model:", best_model_name)
-print("Confusion matrix saved successfully!")
-
-
-# In[28]:
-
-
-import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
-
-# Select the best classification model
-best_model_name = max(
-    classification_results,
-    key=lambda x: classification_results[x]["Accuracy"]
-)
-
-best_model = classification_models[best_model_name]
-
-# Predict test data
-y_pred = best_model.predict(X_test)
-
-# Generate confusion matrix
-cm = confusion_matrix(y_test, y_pred)
-
-# Display confusion matrix
-display = ConfusionMatrixDisplay(
-    confusion_matrix=cm,
-    display_labels=["No Diabetes", "Diabetes"]
-)
-
-fig, ax = plt.subplots(figsize=(7, 5))
-
-display.plot(
-    cmap="Blues",
-    values_format="d",
-    ax=ax
-)
-
-plt.title(f"Confusion Matrix - {best_model_name}")
-plt.tight_layout()
-
-# Save graph
-plt.savefig(
-    "Q3_Confusion_Matrix.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.show()
-
-print("Best model:", best_model_name)
-print("Confusion matrix saved successfully!")
-
-
-# In[29]:
-
-
-print("Type:", type(classification_results))
-print("Number of results:", len(classification_results))
-
-print("\nFirst classification result:")
-print(classification_results[0])
-
-print("\nSecond classification result:")
-print(classification_results[1])
-
-
-# In[30]:
-
-
-import matplotlib.pyplot as plt
-from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
-
-# Find the best classification model
-best_result = max(
-    classification_results,
-    key=lambda r: r["Accuracy"]
-)
-
-best_model_name = best_result["Model"]
-
-# Retrieve the trained model
-best_model = classification_models[best_model_name]
-
-# Predict test data
-y_pred = best_model.predict(X_test)
-
-# Generate confusion matrix
-cm = confusion_matrix(y_test, y_pred)
-
-# Plot confusion matrix
-fig, ax = plt.subplots(figsize=(7, 5))
-
-disp = ConfusionMatrixDisplay(
-    confusion_matrix=cm,
-    display_labels=["No Diabetes", "Diabetes"]
-)
-
-disp.plot(
-    cmap="Blues",
-    values_format="d",
-    ax=ax
-)
-
-plt.title(f"Confusion Matrix - {best_model_name}")
-plt.tight_layout()
-
-# Save graph
-plt.savefig(
-    "Q3_Confusion_Matrix.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.show()
-
-print("Best model:", best_model_name)
-print("Best accuracy:", best_result["Accuracy"])
-print("Confusion matrix:")
-print(cm)
-print("Q3 graph saved successfully!")
-
-
 
 # In[31]:
 
@@ -2072,9 +1867,8 @@ from sklearn.metrics import confusion_matrix, ConfusionMatrixDisplay
 # Find the best classification model by accuracy
 best_result = max(
     classification_results,
-    key=lambda r: r["Accuracy"]
+    key=lambda r: r["F1-Score"]
 )
-
 best_model_name = best_result["Model"]
 
 # Retrieve the trained model
