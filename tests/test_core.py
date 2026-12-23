@@ -2,6 +2,7 @@ import unittest
 import pandas as pd
 from src.diabetes_ml.data import clean_dataset, split_features_target
 from src.diabetes_ml.pipeline import build_preprocessor
+from src.diabetes_ml.evaluation import regression_metrics, classification_metrics
 
 
 class DataPreparationTests(unittest.TestCase):
@@ -31,6 +32,17 @@ class DataPreparationTests(unittest.TestCase):
 
     def test_preprocessor_is_constructed(self):
         self.assertIsNotNone(build_preprocessor())
+
+    def test_regression_metrics(self):
+        scores = regression_metrics([1, 2, 3], [1, 2, 4])
+        self.assertAlmostEqual(scores["MAE"], 1 / 3)
+        self.assertAlmostEqual(scores["RMSE"], (1 / 3) ** 0.5)
+
+    def test_classification_metrics(self):
+        scores = classification_metrics([0, 1, 1, 0], [0, 1, 0, 0],
+                                        [0.1, 0.9, 0.4, 0.2])
+        self.assertEqual(scores["Accuracy"], 0.75)
+        self.assertAlmostEqual(scores["F1"], 2 / 3)
 
 
 if __name__ == "__main__":
