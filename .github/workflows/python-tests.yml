@@ -1,4 +1,4 @@
-name: Python tests
+name: Python tests and reproducible artifacts
 
 on:
   push:
@@ -7,14 +7,28 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas scikit-learn catboost joblib
+      - name: Install project dependencies
+        run: python -m pip install --upgrade pip -r requirements.txt
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+      - name: Train models and export evaluation results
+        run: python -m src.diabetes_ml.pipeline
+      - name: Generate evaluation visualizations
+        run: python reports/generate_visualizations.py
+      - name: Upload trained models, metrics, and plots
+        uses: actions/upload-artifact@v4
+        with:
+          name: diabetes-ml-models-and-results
+          path: |
+            artifacts/models/
+            artifacts/results/
+            artifacts/run_metadata.json
+            figures/generated/
+          retention-days: 30
