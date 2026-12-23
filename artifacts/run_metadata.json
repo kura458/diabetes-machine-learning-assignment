@@ -1,0 +1,27 @@
+{
+  "rows_after_cleaning": 390,
+  "features": [
+    "chol",
+    "stab.glu",
+    "hdl",
+    "ratio",
+    "age",
+    "height",
+    "weight",
+    "bp.1s",
+    "bp.1d",
+    "waist",
+    "hip",
+    "time.ppn",
+    "location",
+    "gender",
+    "frame"
+  ],
+  "classification_rule": "glyhb > 7.0 (assignment-defined; not diagnosis)",
+  "random_state": 42,
+  "test_size": 0.2,
+  "models": [
+    "RandomForestRegressor",
+    "CatBoostClassifier"
+  ]
+}

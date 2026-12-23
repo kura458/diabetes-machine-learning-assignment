@@ -18,3 +18,6 @@ catboost_info/
 
 # Temporary files
 *.tmp
+
+# Generated trained model binaries (keep CSV reports available for review)
+artifacts/models/*.joblib
