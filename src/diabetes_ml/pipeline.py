@@ -14,7 +14,7 @@ from catboost import CatBoostClassifier
 
 from .config import (DATA_PATH, OUTPUT_DIR, RANDOM_STATE, TEST_SIZE,
                      NUMERIC_FEATURES, CATEGORICAL_FEATURES)
-from .data import load_dataset, clean_dataset, split_features_target
+from .data import load_dataset, clean_dataset, split_features_target\nfrom .evaluation import regression_metrics, classification_metrics
 
 
 def build_preprocessor():
@@ -79,15 +79,9 @@ def run_pipeline(data_path=DATA_PATH, output_dir=OUTPUT_DIR):
 
     metrics = [
         {"task": "regression", "model": "RandomForestRegressor",
-         "MAE": mean_absolute_error(yr_test, reg_pred),
-         "RMSE": mean_squared_error(yr_test, reg_pred) ** 0.5,
-         "R2": r2_score(yr_test, reg_pred)},
+         **regression_metrics(yr_test, reg_pred)},
         {"task": "classification", "model": "CatBoostClassifier",
-         "Accuracy": accuracy_score(yc_test, cls_pred),
-         "Precision": precision_score(yc_test, cls_pred, zero_division=0),
-         "Recall": recall_score(yc_test, cls_pred, zero_division=0),
-         "F1": f1_score(yc_test, cls_pred, zero_division=0),
-         "ROC_AUC": roc_auc_score(yc_test, cls_prob)},
+         **classification_metrics(yc_test, cls_pred, cls_prob)},
     ]
     pd.DataFrame(metrics).to_csv(results_dir / "model_metrics.csv", index=False)
     pd.DataFrame(confusion_matrix(yc_test, cls_pred),
