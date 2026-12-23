@@ -165,7 +165,7 @@ The original assignment script and results are preserved. A reusable modular imp
 - `config.py`: project paths, features, split settings, and assignment threshold.
 - `data.py`: dataset loading, cleaning, and leakage-safe feature/target separation.
 - `pipeline.py`: preprocessing pipelines, selected model training, evaluation, and artifact export.
-- `tests/test_core.py`: unit tests for cleaning, classification target creation, and preprocessor construction.
+- `tests/test_core.py`: unit tests for cleaning, target leakage prevention, preprocessing, and evaluation metrics.
 
 Install dependencies and run from the repository root:
 
@@ -175,6 +175,6 @@ python -m unittest discover -s tests -v
 python -m src.diabetes_ml.pipeline
 ```
 
-The modular runner writes trained models to `artifacts/models/`, evaluation CSV files to `artifacts/results/`, and run metadata to `artifacts/run_metadata.json`. These are generated locally and should only be committed if your course submission requires model binaries.
+The modular runner writes trained models to `artifacts/models/`, model and five-fold cross-validation metrics plus confusion matrix and feature-importance CSV files to `artifacts/results/`, and run metadata to `artifacts/run_metadata.json`. A GitHub Actions workflow runs the unit tests on pushes and pull requests. These are generated locally and should only be committed if your course submission requires model binaries.
 
 See [the final technical report](reports/final_report.md) for methodology, previously recorded assignment results, limitations, and future work.
